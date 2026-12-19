@@ -4,6 +4,9 @@
 {% if claimed and item.status == "已认领" %}
 <p class="notice">认领成功！物品已标记为已认领，请联系拾到者取回。</p>
 {% endif %}
+{% if published %}
+<p class="notice">招领信息发布成功！</p>
+{% endif %}
 <h1>{{ item.title }}</h1>
 <p class="meta">{{ item.category }} · {{ item.place }} · {{ item.found_time }} · <span class="tag {{ 'done' if item.status == '已认领' else '' }}">{{ item.status }}</span></p>
 <p>{{ item.description }}</p>

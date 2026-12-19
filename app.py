@@ -35,11 +35,17 @@ def find_item(item_id):
 def index():
     status = request.args.get("status", "")
     category = request.args.get("category", "")
+    q = request.args.get("q", "").strip()
     items = load_items()
     if status:
         items = [i for i in items if i["status"] == status]
     if category:
         items = [i for i in items if i["category"] == category]
+    if q:
+        items = [
+            i for i in items
+            if q in i["title"] or q in i["description"] or q in i["place"] or q in i["category"]
+        ]
     items.sort(key=lambda i: i["id"], reverse=True)
     all_items = load_items()
     counts = {
@@ -48,7 +54,7 @@ def index():
     }
     return render_template(
         "index.html", items=items, status=status, category=category,
-        counts=counts, categories=CATEGORIES
+        q=q, counts=counts, categories=CATEGORIES
     )
 
 
@@ -58,7 +64,8 @@ def item_detail(item_id):
     if not item:
         abort(404)
     claimed = request.args.get("claimed") == "1"
-    return render_template("item.html", item=item, claimed=claimed)
+    published = request.args.get("published") == "1"
+    return render_template("item.html", item=item, claimed=claimed, published=published)
 
 
 @app.route("/publish", methods=["GET", "POST"])
@@ -108,7 +115,7 @@ def publish():
                 }
             )
             save_items(items)
-            return redirect(url_for("item_detail", item_id=new_id))
+            return redirect(url_for("item_detail", item_id=new_id, published=1))
 
     return render_template("publish.html", errors=errors, form=form, categories=CATEGORIES)
 
