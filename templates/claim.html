@@ -8,7 +8,7 @@
 {% endif %}
 <form method="post" class="form">
   <label>姓名 <input type="text" name="name" value="{{ form.name }}"></label>
-  <label>学号 <input type="text" name="student_id" value="{{ form.student_id }}" placeholder="10 位数字"></label>
+  <label>学号 <input type="text" name="student_id" value="{{ form.student_id }}" placeholder="12 位数字"></label>
   <label>物品特征 <input type="text" name="proof" value="{{ form.proof }}" placeholder="至少 5 个字"></label>
   <button type="submit" class="button">提交认领</button>
 </form>

@@ -137,8 +137,8 @@ def claim(item_id):
             errors.append("这件物品已经被认领了")
         if not form["name"]:
             errors.append("请填写认领人姓名")
-        if not (len(form["student_id"]) == 10 and form["student_id"].isdigit()):
-            errors.append("学号需为 10 位数字")
+        if not (len(form["student_id"]) == 12 and form["student_id"].isdigit()):
+            errors.append("学号需为 12 位数字")
         if len(form["proof"]) < 5:
             errors.append("请描述物品特征，至少 5 个字")
 
