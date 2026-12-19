@@ -52,7 +52,8 @@ def item_detail(item_id):
     if not item:
         abort(404)
     claimed = request.args.get("claimed") == "1"
-    return render_template("item.html", item=item, claimed=claimed)
+    published = request.args.get("published") == "1"
+    return render_template("item.html", item=item, claimed=claimed, published=published)
 
 
 @app.route("/publish", methods=["GET", "POST"])
@@ -102,7 +103,7 @@ def publish():
                 }
             )
             save_items(items)
-            return redirect(url_for("item_detail", item_id=new_id))
+            return redirect(url_for("item_detail", item_id=new_id, published=1))
 
     return render_template("publish.html", errors=errors, form=form, categories=CATEGORIES)
 
