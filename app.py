@@ -44,7 +44,7 @@ def index():
     if q:
         items = [
             i for i in items
-            if q in i["title"] or q in i["description"] or q in i["place"]
+            if q in i["title"] or q in i["description"] or q in i["place"] or q in i["category"]
         ]
     items.sort(key=lambda i: i["id"], reverse=True)
     return render_template(
