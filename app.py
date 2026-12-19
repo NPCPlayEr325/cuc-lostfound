@@ -35,14 +35,20 @@ def find_item(item_id):
 def index():
     status = request.args.get("status", "")
     category = request.args.get("category", "")
+    q = request.args.get("q", "").strip()
     items = load_items()
     if status:
         items = [i for i in items if i["status"] == status]
     if category:
         items = [i for i in items if i["category"] == category]
+    if q:
+        items = [
+            i for i in items
+            if q in i["title"] or q in i["description"] or q in i["place"] or q in i["category"]
+        ]
     items.sort(key=lambda i: i["id"], reverse=True)
     return render_template(
-        "index.html", items=items, status=status, category=category, categories=CATEGORIES
+        "index.html", items=items, status=status, category=category, q=q, categories=CATEGORIES
     )
 
 

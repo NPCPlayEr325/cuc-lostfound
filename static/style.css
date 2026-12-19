@@ -16,7 +16,7 @@ body { margin: 0; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color:
 .button.ghost { background: #fff; color: #2f6fd8; border: 1px solid #2f6fd8; }
 .filter { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: #fff; padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; }
 .filter label { font-size: 14px; }
-.filter select { padding: 6px 8px; border: 1px solid #bcc6d6; border-radius: 6px; }
+.filter select, .filter input { padding: 6px 8px; border: 1px solid #bcc6d6; border-radius: 6px; }
 .form { background: #fff; padding: 22px; border-radius: 10px; max-width: 520px; }
 .form label { display: block; margin-bottom: 14px; font-size: 14px; }
 .form input, .form select { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid #bcc6d6; border-radius: 6px; font-size: 14px; }

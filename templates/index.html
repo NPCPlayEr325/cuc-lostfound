@@ -3,6 +3,9 @@
 {% block content %}
 <h1>失物招领</h1>
 <form class="filter" method="get" action="{{ url_for('index') }}">
+  <label>关键词
+    <input type="text" name="q" value="{{ q }}" placeholder="物品名称、地点">
+  </label>
   <label>状态
     <select name="status">
       <option value="" {% if not status %}selected{% endif %}>全部</option>
