@@ -41,8 +41,14 @@ def index():
     if category:
         items = [i for i in items if i["category"] == category]
     items.sort(key=lambda i: i["id"], reverse=True)
+    all_items = load_items()
+    counts = {
+        "待认领": sum(1 for i in all_items if i["status"] == "待认领"),
+        "已认领": sum(1 for i in all_items if i["status"] == "已认领"),
+    }
     return render_template(
-        "index.html", items=items, status=status, category=category, categories=CATEGORIES
+        "index.html", items=items, status=status, category=category,
+        counts=counts, categories=CATEGORIES
     )
 
 
