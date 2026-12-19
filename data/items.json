@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "title": "黑色雨伞",
+    "category": "其他",
+    "place": "图书馆一楼自习区",
+    "found_time": "2026-12-18",
+    "description": "黑色折叠伞，伞柄上有一个白色的猫爪挂件。",
+    "contact": "13800001234",
+    "finder": "小林",
+    "status": "待认领",
+    "claimed_by": "",
+    "claimed_at": ""
+  },
+  {
+    "id": 2,
+    "title": "学生卡",
+    "category": "证件",
+    "place": "一食堂门口",
+    "found_time": "2026-12-18",
+    "description": "一张学生卡，姓名两个字，照片是短发。",
+    "contact": "QQ 123456789",
+    "finder": "匿名同学",
+    "status": "待认领",
+    "claimed_by": "",
+    "claimed_at": ""
+  },
+  {
+    "id": 3,
+    "title": "白色蓝牙耳机盒",
+    "category": "电子产品",
+    "place": "主楼 305 教室",
+    "found_time": "2026-12-17",
+    "description": "白色耳机充电盒，盒盖上贴了一张小恐龙贴纸。",
+    "contact": "wx: lost123",
+    "finder": "小周",
+    "status": "已认领",
+    "claimed_by": "张三",
+    "claimed_at": "2026-12-18 10:00"
+  }
+]

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}认领 - {{ item.title }}{% endblock %}
+{% block content %}
+<h1>认领：{{ item.title }}</h1>
+<p class="meta">请填写信息，方便拾到者核对。</p>
+{% if errors %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+<form method="post" class="form">
+  <label>姓名 <input type="text" name="name" value="{{ form.name }}"></label>
+  <label>学号 <input type="text" name="student_id" value="{{ form.student_id }}" placeholder="10 位数字"></label>
+  <label>物品特征 <input type="text" name="proof" value="{{ form.proof }}" placeholder="至少 5 个字"></label>
+  <button type="submit" class="button">提交认领</button>
+</form>
+{% endblock %}

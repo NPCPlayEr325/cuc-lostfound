@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}发布招领 - 校园失物招领{% endblock %}
+{% block content %}
+<h1>发布招领信息</h1>
+{% if errors %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+<form method="post" class="form">
+  <label>物品标题 <input type="text" name="title" value="{{ form.title }}" placeholder="例如：黑色雨伞"></label>
+  <label>分类
+    <select name="category">
+      {% for c in categories %}
+      <option value="{{ c }}" {% if form.category == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>拾取地点 <input type="text" name="place" value="{{ form.place }}" placeholder="例如：图书馆一楼"></label>
+  <label>拾取日期 <input type="date" name="found_time" value="{{ form.found_time }}"></label>
+  <label>物品描述 <input type="text" name="description" value="{{ form.description }}" placeholder="至少 5 个字"></label>
+  <label>联系方式 <input type="text" name="contact" value="{{ form.contact }}" placeholder="手机号 / 微信 / QQ"></label>
+  <label>拾到者 <input type="text" name="finder" value="{{ form.finder }}" placeholder="可不填"></label>
+  <button type="submit" class="button">发布</button>
+</form>
+{% endblock %}
