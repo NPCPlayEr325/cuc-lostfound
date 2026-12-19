@@ -2,6 +2,7 @@
 {% block title %}首页 - 校园失物招领{% endblock %}
 {% block content %}
 <h1>失物招领</h1>
+<p class="hint">当前共 {{ counts["待认领"] }} 件待认领，{{ counts["已认领"] }} 件已认领。</p>
 <form class="filter" method="get" action="{{ url_for('index') }}">
   <label>关键词
     <input type="text" name="q" value="{{ q }}" placeholder="物品名称、地点">
